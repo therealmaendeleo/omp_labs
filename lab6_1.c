@@ -188,6 +188,16 @@ void solve_sequential(double **A, double *b, double *x)
             b[i] -= factor * b[k];
         }
     }
+
+    for (int i = N - 1; i >= 0; i--)
+    {
+        double sum = 0.0;
+        for (int j = i + 1; j < N; j++)
+        {
+            sum += A[i][j] * x[j];
+        }
+        x[i] = (b[i] - sum) / A[i][i];
+    }
 }
 
 void solve_parallel(double **A, double *b, double *x, int threads_num)
